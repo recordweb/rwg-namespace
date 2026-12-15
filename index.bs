@@ -801,8 +801,10 @@ Diese Fragen beantwortet die beschaffende Stelle als künftiger Eigentümer selb
 Die folgenden Punkte gehören in den Vertrag. Sie richten sich nach der Rollenverteilung aus [[#org-roles]]:
 
 * Die Eigentümerschaft am Namensraum liegt ausdrücklich beim Auftraggeber. Der Lieferant wird nicht Eigentümer, auch wenn er den Betrieb übernimmt.
-* Der Lieferant verpflichtet sich zur Herausgabe der DID-Dokument-Historie, der Records und der Schlüssel in der vereinbarten Form, jederzeit und nach Vertragsende.
-* Bei Beendigung gibt es einen Übergangsdienst, solange die Übernahme nicht abgeschlossen ist.
+* Der Lieferant verpflichtet sich zur Herausgabe der DID-Dokument-Historie und der Records in der vereinbarten Form, auf Verlangen während der Vertragsdauer, bei Vertragsende und danach, solange er Daten hält.
+* Die Herausgabe durch den Betreiber des Resolvers umfasst auch die DID-Dokumente von Records, die an andere Verwahrer übergeben wurden. Diese DID-Dokumente bleiben erhalten, solange die Identifier auflösbar sein müssen, auch wenn der Record beim bisherigen Verwahrer gelöscht ist.
+* Schlüssel des Eigentümers werden übergeben. Eigene Schlüssel des Lieferanten werden nicht herausgegeben, sondern durch Schlüssel des Eigentümers oder des neuen Betreibers ersetzt. Der Lieferant wirkt vor Vertragsende daran mit.
+* Bei Beendigung gibt es einen Übergangsdienst, bis die Übernahme abgeschlossen und geprüft ist. Höchstdauer, Vergütung und Mitwirkung aller Beteiligten sind im Vertrag festgelegt.
 * Änderungen am Eintrag im GNR erfolgen nur mit Zustimmung des Eigentümers.
 * Es sind regelmässige Exporte und ein Probelauf der Übernahme vorgesehen.
 * Die Haftung für Ausfälle, Verluste und Folgen einer ungeordneten Einstellung ist geregelt (siehe [[#liability]]).
