@@ -322,7 +322,7 @@ Ein Fehlzuschnitt lässt sich deshalb nur für künftige Records ändern. Die be
 Ein Zuschnitt ist geeignet, wenn er über lange Zeit stabil bleibt und die folgenden Fragen für alle Records im Namensraum gleich beantwortet werden:
 
 * **Verantwortung:** Wer ist zuständig? Gibt es einen Eigentümer, der die Rolle für die gesamte Dauer übernehmen oder an einen Nachfolger übergeben kann?
-* **Aufbewahrung:** Gilt für die Records dieselbe Aufbewahrungsregel und damit dieselbe Dauer der Auflösbarkeit (siehe [[#duration]])?
+* **Aufbewahrung:** Gilt für die Records dieselbe Aufbewahrungsregel und damit dieselbe Dauer der Auflösbarkeit (siehe [[#duration]])? Gelten verschiedene Fristen, bestimmt die längste die Mindestdauer der Auflösbarkeit.
 * **Übertragbarkeit:** Kann die Zuständigkeit als Ganzes an eine andere Organisationseinheit oder ein Archiv übergehen, ohne dass der Namensraum aufgeteilt werden muss?
 * **Betrieb:** Steht der Aufwand für Eintrag im GNR und Resolver in einem vernünftigen Verhältnis zum Nutzen?
 
@@ -333,7 +333,7 @@ Ein Zuschnitt ist geeignet, wenn er über lange Zeit stabil bleibt und die folge
   <thead>
     <tr><th>Orientierung<th>Stärken<th>Schwächen
   <tbody>
-    <tr><td>Ganze Organisation<td>Wenig Aufwand, ein Eigentümer<td>Bündelt verteilte Zuständigkeiten, Übergang von Teilen bleibt schwierig
+    <tr><td>Ganze Organisation<td>Wenig Aufwand, ein Eigentümer. Die Organisation ist beim Entstehen eines Records bekannt, auch wenn die Aufgabe noch offen ist. Unabhängig vom Ordnungssystem und vom eingesetzten System.<td>Bündelt verteilte Zuständigkeiten und unterschiedliche Fristen, die längste bestimmt die Mindestdauer. Geht eine Aufgabe an eine andere Organisation über, bleibt der Namensraum zurück. Für grosse Organisationen meist zu grob.
     <tr><td>Aufgabe im Ordnungssystem (Funktion oder Tätigkeit)<td>Verantwortung, Aufbewahrung und Zugriff hängen meist an der Aufgabe. Der Namensraum kann mit der Aufgabe umziehen.<td>Ordnungssysteme sind oft feiner gegliedert und werden regelmässig umgebaut. Die Zahl der Namensräume wächst mit der Gliederung.
     <tr><td>Gesetzliche Aufgabe und Aufbewahrungsvorgabe<td>Langfristig stabiler als organisatorische Gliederungen, direkt an der Dauer der Verantwortung ausgerichtet<td>Setzt voraus, dass die rechtlichen Grundlagen klar zugeordnet sind. Querschnittsaufgaben sind schwer abzugrenzen.
     <tr><td>Einzelnes System<td>Einfach umzusetzen<td>Nicht empfohlen: Ein Systemwechsel würde den Namensraum betreffen, obwohl die Identität unabhängig vom System sein soll ([[RWP]], §4.1).
@@ -342,6 +342,10 @@ Ein Zuschnitt ist geeignet, wenn er über lange Zeit stabil bleibt und die folge
 (Beispiel Bund: Das Ordnungssystem ist häufig nach organisatorischen Teilprozessen gegliedert und deshalb für die Abgrenzung langfristiger Namensräume tendenziell zu fein. Die gesetzlichen Aufgaben und Aufbewahrungsvorgaben bieten eine stabilere Grundlage.)
 
 Als Orientierung empfiehlt dieser Guide, den Zuschnitt an einer langfristig stabilen Aufgabe auszurichten, für die Eigentümer und Aufbewahrungsregel feststehen. Das Ordnungssystem kann dabei als Hilfsmittel dienen, ist aber nicht der Massstab.
+
+Für kleinere Organisationen empfiehlt sich der Zuschnitt nach der ganzen Organisation. Beim Entstehen eines Records ist die Aufgabe oft noch unbekannt, etwa bei Posteingang oder Mail, und sie kann später ändern. Aufgabe, Aufbewahrungsfrist und Ordnungsposition sind dann Angaben am Record und bestimmen den Namensraum nicht. (Beispiel Gemeinde: Ein Namensraum für die ganze Gemeinde, unabhängig von Registraturplan und System.)
+
+Bei diesem Zuschnitt werden bei einem Zuständigkeitswechsel Records übergeben und nicht der Namensraum. Die abgebende Organisation löst die Identifier weiter auf und verweist auf den neuen Verwahrer. Wird ein Record dort weitergeführt, ist zu regeln, wie neue DID-Dokument-Versionen zum Resolver gelangen. Die Pflicht zur Auflösung soll keine Haftung für Inhalt, Zugriff oder Verfügbarkeit beim neuen Verwahrer begründen. Das wird bei der Übergabe festgehalten (siehe [[#liability]]). Wer die Auflösung bezahlt, sollte zusammen mit dem Zuständigkeitswechsel geregelt werden.
 
 <div class="issue">
 
@@ -613,7 +617,9 @@ Mit der Aufgabe wechselt auch der Namensraum, wenn der Zuschnitt dazu passt (sie
 * **Records:** Das Feld `metadata.governance.owner` wird auf den neuen Eigentümer angepasst. RWP sieht das ausdrücklich vor, etwa bei einer Übertragung der Verantwortung ([[RWP]], §5.2). Metadaten werden an Ort und Stelle geändert, die Änderung ist durch den `recordHash` erkennbar.
 * **Schlüssel:** Die Kontrolle über die Schlüssel für DID-Dokumente geht an den neuen Eigentümer über.
 
-Geht nur ein Teil der Aufgaben eines Namensraums auf eine andere Einheit über, lässt sich der Namensraum nicht teilen. Die bestehenden Records bleiben im alten Namensraum, neue Records entstehen im neuen (siehe [[#scope-irreversible]]). Der alte Namensraum muss bis zum Ende der Frist weiter aufgelöst werden. Das ist der Preis eines Zuschnitts, der sich nicht an der Aufgabe orientiert.
+Geht nur ein Teil der Aufgaben eines Namensraums auf eine andere Einheit über, lässt sich der Namensraum nicht teilen. Die bestehenden Records bleiben im alten Namensraum, neue Records entstehen im neuen (siehe [[#scope-irreversible]]). Der alte Namensraum muss bis zum Ende der Frist weiter aufgelöst werden. Dieser Aufwand entsteht bei jedem Zuschnitt, wenn die Records nicht geschlossen der Aufgabe folgen. (Beispiel Kanton Aargau: 2013 gingen im Kindes- und Erwachsenenschutz die Dossiers der laufenden Massnahmen und hängigen Verfahren an die Familiengerichte. Die Akten abgeschlossener Massnahmen blieben bei den Gemeinden.)
+
+Bei einer Fusion übernimmt die Nachfolgeorganisation die bestehenden Namensräume als Ganzes, samt der Pflicht zur Auflösung. Sie kann danach mehrere Namensräume haben. Diese werden nicht zusammengelegt, können aber vom selben Resolver bedient werden (siehe [[#tasks-operations]]).
 
 
 ## Wirkung auf andere Namensräume ## {#transitions-others}
