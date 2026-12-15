@@ -8,7 +8,7 @@
   <meta content="Bikeshed version e0b165ae4, updated Mon Nov 2 15:16:49 2026 -0800" name="generator">
   <link href="https://recordweb.github.io/rwg-namespace/" rel="canonical">
   <link href="https://www.w3.org/2008/site/images/favicon.ico" rel="icon">
-  <meta content="b0f5d975ec5b3765c9f2a0d8a5e38296d0536126" name="revision">
+  <meta content="270b4a13ee230e3bafd2ba2f5990b22c9f20bca2" name="revision">
   <meta content="dark light" name="color-scheme">
   <link href="https://www.w3.org/StyleSheets/TR/2021/dark.css" media="(prefers-color-scheme: dark)" rel="stylesheet" type="text/css">
 <style>/* Boilerplate: style-autolinks */
@@ -588,7 +588,7 @@ dfn > a.self-link::before      { content: "#"; }
 </p>
    <h1 class="no-ref p-name" id="title">RecordWeb Guide: Namespace Governance</h1>
    <p id="w3c-state"><a href="https://www.w3.org/standards/types/#CG-DRAFT">Draft Community Group Report</a>,
-    <time class="dt-updated" datetime="2026-11-26">26 November 2026</time></p>
+    <time class="dt-updated" datetime="2026-12-15">15 December 2026</time></p>
    <details open>
     <summary>More details about this document</summary>
     <div data-fill-with="spec-metadata">
@@ -761,6 +761,7 @@ dfn > a.self-link::before      { content: "#"; }
    </div>
    <h2 class="heading settled" data-level="1" id="purpose"><span class="secno">1. </span><span class="content">Zweck und Abgrenzung</span><a class="self-link" href="#purpose"></a></h2>
    <h3 class="heading settled" data-level="1.1" id="purpose-intro"><span class="secno">1.1. </span><span class="content">Zweck</span><a class="self-link" href="#purpose-intro"></a></h3>
+   <p>Ein Namensraum ist ein Zuständigkeitsbereich und keine Sammlung von Namen. Der vordere Teil einer DID bestimmt, welche Stelle sie auflöst, der hintere bezeichnet den einzelnen Record. Das ist vergleichbar mit der Domain einer Mailadresse, nur nennt ein global auflösbarer Namensraum keine Organisation.</p>
    <p>Ein Record-Identifier soll das System überdauern, in dem der Record entstanden ist. RWP macht diese Identifier technisch auflösbar: Der <a data-link-type="dfn" href="https://recordweb.github.io/rwt/#namespace%E2%91%A0" id="ref-for-namespace%E2%91%A0">Namensraum</a> ist Teil der DID, und aus ihm ergibt sich, welcher Stelle die Auflösung zufällt (<a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a>, §4 und §16).</p>
    <p>Die technische Auflösbarkeit ist damit gelöst. Nicht gelöst ist, wer dafür zuständig ist, dass ein Namensraum über die Zeit tatsächlich aufgelöst wird. Ein Protokoll kann diese Zuständigkeit nicht herstellen. Dieser Report beschreibt, was Organisationen dafür klären und vorsehen sollten.</p>
    <h3 class="heading settled" data-level="1.2" id="status"><span class="secno">1.2. </span><span class="content">Status dieses Reports</span><a class="self-link" href="#status"></a></h3>
@@ -775,7 +776,7 @@ dfn > a.self-link::before      { content: "#"; }
     <li data-md>
      <p><a data-link-type="biblio" href="#biblio-rwt" title="RecordWeb Terminology (RWT)">[RWT]</a> ist die Quelle der gemeinsamen Begriffe.</p>
     <li data-md>
-     <p>Die in Diskussion befindlichen Profile zur Auflösbarkeit von DIDs (rwp#59) unterscheiden zwischen einem Profil ohne Abhängigkeit von der Zuständigkeit für den Namensraum (Identifier) und einem Profil mit dieser Abhängigkeit (Resolvable). Die Fragen in <a href="#procurement">§ 10 Was eine Beschaffung klären muss</a> sollten geklärt sein, bevor das zweite Profil als Anforderung in einer Beschaffung verwendet wird.</p>
+     <p>Die Profile zur Auflösbarkeit von DIDs (<a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a>, §15.3.1 und §15.3.2) unterscheiden zwischen einem Profil ohne Abhängigkeit von der Zuständigkeit für den Namensraum (Identifier) und einem Profil mit dieser Abhängigkeit (Resolvable). Die Fragen in <a href="#procurement">§ 10 Was eine Beschaffung klären muss</a> sollten geklärt sein, bevor das zweite Profil als Anforderung in einer Beschaffung verwendet wird.</p>
    </ul>
    <h3 class="heading settled" data-level="1.4" id="scope"><span class="secno">1.4. </span><span class="content">Abgrenzung</span><a class="self-link" href="#scope"></a></h3>
    <p>Dieser Report behandelt nicht:</p>
@@ -799,9 +800,9 @@ dfn > a.self-link::before      { content: "#"; }
    <h3 class="heading settled" data-level="2.1" id="p-unit"><span class="secno">2.1. </span><span class="content">Ein Namensraum ist ein Zuständigkeitsbereich</span><a class="self-link" href="#p-unit"></a></h3>
    <p>Technisch ist ein <a data-link-type="dfn" href="https://recordweb.github.io/rwt/#namespace%E2%91%A0" id="ref-for-namespace%E2%91%A0①">Namensraum</a> der Geltungsbereich, in dem eine <a data-link-type="dfn" href="https://recordweb.github.io/rwt/#record-id%E2%91%A0" id="ref-for-record-id%E2%91%A0">recordId</a> eindeutig ist und die DID aufgelöst wird. Organisatorisch ist er die Einheit, für die jemand die Auflösbarkeit verantwortet. Erst die organisatorische Seite macht den Namensraum für die Praxis relevant.</p>
    <h3 class="heading settled" data-level="2.2" id="p-continuity"><span class="secno">2.2. </span><span class="content">Kontinuität kommt von der Organisation, nicht vom Identifier</span><a class="self-link" href="#p-continuity"></a></h3>
-   <p>Ein Identifier bleibt nicht allein deshalb auflösbar, weil er permanent ist. Dazu braucht es eine Organisation, die für den Namensraum und für die Auflösung der Identifier darin zuständig bleibt. Ein Systemwechsel ändert die Endpunkte, nicht die Identifier (<a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a>, §3.2 und §4.1).</p>
+   <p>Ein Identifier bleibt nicht allein deshalb auflösbar, weil er permanent ist. Dazu braucht es eine Organisation, die für den Namensraum und für die Auflösung der Identifier darin zuständig bleibt. Ein Systemwechsel ändert die Endpunkte, nicht die Identifier (<a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a>, §3.3 und §4.1).</p>
    <h3 class="heading settled" data-level="2.3" id="p-opaque"><span class="secno">2.3. </span><span class="content">Der Namensraum sagt nichts über die Organisation</span><a class="self-link" href="#p-opaque"></a></h3>
-   <p>Ein global auflösbarer Namensraum ist eine opake UUID und trägt keine Organisations-, Orts- oder Routinginformation (<a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a>, §4.3). Die Zuordnung zwischen Namensraum, Eigentümer und Aufgabe muss deshalb ausserhalb des Identifiers geführt werden, etwa in den Metadaten (<a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a>, §5.2) und in der Dokumentation der Organisation.</p>
+   <p>Ein global auflösbarer Namensraum ist eine opake UUID und trägt keine Organisations-, Orts- oder Routinginformation (<a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a>, §4.4). Die Zuordnung zwischen Namensraum, Eigentümer und Aufgabe muss deshalb ausserhalb des Identifiers geführt werden, etwa in den Metadaten (<a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a>, §5.2) und in der Dokumentation der Organisation.</p>
    <h3 class="heading settled" data-level="2.4" id="p-trust"><span class="secno">2.4. </span><span class="content">Auflösbarkeit ist kein Vertrauensnachweis</span><a class="self-link" href="#p-trust"></a></h3>
    <p>Die erfolgreiche Auflösung eines Namensraums beweist nicht, dass die DID existiert, dass der Record zugänglich ist oder dass der Registrant die Organisation ist, die er zu sein behauptet (<a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a>, §16.2.4). Auch die Registrierung im GNR begründet keine Vertrauensstellung (<a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a>, §16.4).</p>
    <h3 class="heading settled" data-level="2.5" id="p-separation"><span class="secno">2.5. </span><span class="content">Rollen werden getrennt und schriftlich festgehalten</span><a class="self-link" href="#p-separation"></a></h3>
@@ -840,7 +841,7 @@ dfn > a.self-link::before      { content: "#"; }
     <li data-md>
      <p>Der <a data-link-type="dfn" href="https://recordweb.github.io/rwt/#custodian%E2%91%A0" id="ref-for-custodian%E2%91%A0">Verwahrer</a> bewahrt Records und ihre Versionen auf und macht sie abrufbar. Die DID-Dokumente verweisen über <code>recordEndpoint</code> auf den Verwahrer. DID-Provider und Verwahrer können daher verschiedene Parteien sein.</p>
    </ul>
-   <p class="note" role="note"><span class="marker">Note:</span> <a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a> 0.0.17 nennt die Rolle des DID-Providers noch «resolver». Die Anpassung ist in einem Issue erfasst.</p>
+   <p class="note" role="note"><span class="marker">Note:</span> <a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a> 0.1.0 nennt die Rolle des DID-Providers noch «resolver». Die Anpassung ist in einem Issue erfasst.</p>
    <h3 class="heading settled" data-level="3.3" id="org-roles"><span class="secno">3.3. </span><span class="content">Organisatorische Rollen (nur dieser Report)</span><a class="self-link" href="#org-roles"></a></h3>
    <p>Die folgenden Begriffe bezeichnen Parteien und nicht Rollen von Implementierungen.</p>
    <p><dfn class="dfn-paneled" data-dfn-type="dfn" data-lt="Eigentümer|Namensraum-Eigentümer|namespace owner" data-noexport id="eigentmer">Eigentümer</dfn>: die Organisation, die für einen Namensraum und die darin vergebenen Identifier rechenschaftspflichtig ist. Der Eigentümer entscheidet über Zuschnitt, Dauer der Verantwortung, Übergänge und die Wahl des Betreibers. Bei einem global auflösbaren Namensraum ist der Eigentümer im GNR als Registrant eingetragen (<a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a>, §16.2.7).</p>
@@ -898,7 +899,7 @@ dfn > a.self-link::before      { content: "#"; }
 
    </table>
    <h3 class="heading settled" data-level="3.6" id="global-local"><span class="secno">3.6. </span><span class="content">Global und lokal</span><a class="self-link" href="#global-local"></a></h3>
-   <p>Ein <a data-link-type="dfn" href="https://recordweb.github.io/rwt/#namespace%E2%91%A0" id="ref-for-namespace%E2%91%A0②">Namensraum</a> ist global auflösbar oder lokal. Die Unterscheidung bestimmt, wer für die Auflösbarkeit sorgen muss (<a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a>, §4.3 und §4.4).</p>
+   <p>Ein <a data-link-type="dfn" href="https://recordweb.github.io/rwt/#namespace%E2%91%A0" id="ref-for-namespace%E2%91%A0②">Namensraum</a> ist global auflösbar oder lokal. Die Unterscheidung bestimmt, wer für die Auflösbarkeit sorgen muss (<a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a>, §4.4 und §4.5).</p>
    <table class="data">
     <thead>
      <tr>
@@ -945,13 +946,13 @@ dfn > a.self-link::before      { content: "#"; }
    <h2 class="heading settled" data-level="4" id="tasks"><span class="secno">4. </span><span class="content">Aufgaben und Anforderungen</span><a class="self-link" href="#tasks"></a></h2>
    <p>Dieser Guide stellt keine neuen Anforderungen auf. Er ordnet die Anforderungen von <a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a> den Rollen aus <a data-link-type="biblio" href="#biblio-rwt" title="RecordWeb Terminology (RWT)">[RWT]</a> zu und ergänzt betriebliche Empfehlungen, die nicht aus dem Protokoll folgen. Empfehlungen sind als solche gekennzeichnet.</p>
    <h3 class="heading settled" data-level="4.1" id="tasks-responsibility"><span class="secno">4.1. </span><span class="content">Wer für die Auflösbarkeit einsteht</span><a class="self-link" href="#tasks-responsibility"></a></h3>
-   <p><a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a> verlangt von einem <a data-link-type="dfn" href="https://recordweb.github.io/rwt/#producer%E2%91%A0" id="ref-for-producer%E2%91%A0">Erzeuger</a> oder <a data-link-type="dfn" href="https://recordweb.github.io/rwt/#custodian%E2%91%A0" id="ref-for-custodian%E2%91%A0②">Verwahrer</a>, der Records erzeugt oder verwaltet, dass die zugehörigen Record-DIDs gemäss der Spezifikation auflösbar bleiben (<a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a>, §3.6). Er muss dafür nicht selbst einen <a data-link-type="dfn" href="https://recordweb.github.io/rwt/#did-resolver" id="ref-for-did-resolver①">DID-Resolver</a> betreiben. Er darf sich auf den Resolver einer anderen konformen Implementierung stützen, sofern er die Rolle des DID-Providers nicht selbst beansprucht.</p>
+   <p><a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a> verlangt von einem <a data-link-type="dfn" href="https://recordweb.github.io/rwt/#producer%E2%91%A0" id="ref-for-producer%E2%91%A0">Erzeuger</a> oder <a data-link-type="dfn" href="https://recordweb.github.io/rwt/#custodian%E2%91%A0" id="ref-for-custodian%E2%91%A0②">Verwahrer</a>, der Records erzeugt oder verwaltet, dass die zugehörigen Record-DIDs gemäss der Spezifikation auflösbar bleiben (<a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a>, §3.7). Er muss dafür nicht selbst einen <a data-link-type="dfn" href="https://recordweb.github.io/rwt/#did-resolver" id="ref-for-did-resolver①">DID-Resolver</a> betreiben. Er darf sich auf den Resolver einer anderen konformen Implementierung stützen, sofern er die Rolle des DID-Providers nicht selbst beansprucht.</p>
    <p>Die Pflicht bleibt damit bei dem, der Records erzeugt oder verwahrt, auch wenn der Betrieb des Resolvers bei einem Dritten liegt. Wer die Auflösbarkeit an einen Dienstleister auslagert, lagert die Ausführung aus, aber nicht die Verantwortung. Diese Trennung ist der Ausgangspunkt für <a href="#org-roles">§ 3.3 Organisatorische Rollen (nur dieser Report)</a> und <a href="#procurement">§ 10 Was eine Beschaffung klären muss</a>.</p>
    <h3 class="heading settled" data-level="4.2" id="tasks-did-provider"><span class="secno">4.2. </span><span class="content">DID-Provider</span><a class="self-link" href="#tasks-did-provider"></a></h3>
-   <p>Eine Implementierung, die die Rolle des <a data-link-type="dfn" href="https://recordweb.github.io/rwt/#did-provider" id="ref-for-did-provider③">DID-Providers</a> beansprucht, erfüllt die folgenden Anforderungen aus <a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a>, §3.6:</p>
+   <p>Eine Implementierung, die die Rolle des <a data-link-type="dfn" href="https://recordweb.github.io/rwt/#did-provider" id="ref-for-did-provider③">DID-Providers</a> beansprucht, erfüllt die folgenden Anforderungen aus <a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a>, §3.7:</p>
    <ul>
     <li data-md>
-     <p>Sie löst DIDs der Methode <code>rwp</code> auf und liefert das zugehörige DID-Dokument als JSON-LD gemäss DID Core.</p>
+     <p>Sie löst DIDs der Methode <code>rec</code> auf und liefert das zugehörige DID-Dokument als JSON-LD gemäss DID Core.</p>
     <li data-md>
      <p>Sie unterstützt die Auflösungsoptionen <code>versionHash</code> und <code>versionTime</code>. Beide schliessen sich aus. Ohne Option liefert sie die jeweils neueste Version.</p>
     <li data-md>
@@ -988,9 +989,9 @@ dfn > a.self-link::before      { content: "#"; }
      <p>Bei Verweisen in andere Namensräume prüft er den <code>versionHash</code> des abgerufenen Records und legt die Version mit dem ursprünglichen Hash zwischengespeichert ab.</p>
    </ul>
    <h3 class="heading settled" data-level="4.5" id="tasks-profiles"><span class="secno">4.5. </span><span class="content">Zuordnung zu Rollen und Profilen</span><a class="self-link" href="#tasks-profiles"></a></h3>
-   <p><a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a> unterscheidet Profile (zum Beispiel für Information Records, Case Records oder Assertion Records) von Rollen. Die Rolle des DID-Providers ist kein Profil. Wer sie beansprucht, erfüllt §3.6 und, soweit anwendbar, §16.2 (<a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a>, §15.4). Wer ein anderes Profil oder eine andere Rolle beansprucht, kann sich auf den Resolver einer anderen konformen Implementierung stützen.</p>
+   <p><a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a> unterscheidet Profile (zum Beispiel für Information Records, Case Records oder Assertion Records) von Rollen. Die Rolle des DID-Providers ist kein Profil. Wer sie beansprucht, erfüllt §3.7 und, soweit anwendbar, §16.2 (<a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a>, §15.4). Wer ein anderes Profil oder eine andere Rolle beansprucht, kann sich auf den Resolver einer anderen konformen Implementierung stützen. Ausgenommen ist das Profil «RWP DID Resolvable Conformant»: Es setzt voraus, dass die Implementierung die Rolle «resolver» selbst beansprucht (<a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a>, §15.3.2).</p>
    <p>Der Begriff «Conformance-Level» wird in <a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a> nicht verwendet. Aussagen zur Auflösbarkeit sollten sich auf die beanspruchten Profile und Rollen beziehen.</p>
-   <p class="note" role="note"><span class="marker">Note:</span> In Diskussion sind Profile, die zwischen der Vergabe stabiler Identifier und der Auflösbarkeit unterscheiden (rwp#59). Das zweite Profil setzt voraus, dass jemand für den Namensraum einsteht. Die Fragen in <a href="#procurement">§ 10 Was eine Beschaffung klären muss</a> sollten deshalb vor einer Beschaffung geklärt sein.</p>
+   <p class="note" role="note"><span class="marker">Note:</span> Zwei Profile unterscheiden zwischen der Vergabe stabiler Identifier und der Auflösbarkeit (<a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a>, §15.3.1 und §15.3.2). Das zweite Profil setzt voraus, dass jemand für den Namensraum einsteht. Die Fragen in <a href="#procurement">§ 10 Was eine Beschaffung klären muss</a> sollten deshalb vor einer Beschaffung geklärt sein.</p>
    <h3 class="heading settled" data-level="4.6" id="tasks-operations"><span class="secno">4.6. </span><span class="content">Betriebliche Empfehlungen</span><a class="self-link" href="#tasks-operations"></a></h3>
    <p>Die folgenden Empfehlungen sind nicht Teil von <a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a>. Sie ergeben sich aus den Anforderungen an einen DID-Provider und aus der langen Lebensdauer von Records.</p>
    <table class="data">
@@ -1047,7 +1048,7 @@ dfn > a.self-link::before      { content: "#"; }
    <h3 class="heading settled" data-level="5.1" id="scope-unit"><span class="secno">5.1. </span><span class="content">Der Namensraum als Einheit der Verantwortung</span><a class="self-link" href="#scope-unit"></a></h3>
    <p>Ein <a data-link-type="dfn" href="https://recordweb.github.io/rwt/#namespace%E2%91%A0" id="ref-for-namespace%E2%91%A0③">Namensraum</a> ist die Einheit, für die ein <a data-link-type="dfn" href="#eigentmer" id="ref-for-eigentmer">Eigentümer</a> die Auflösbarkeit verantwortet. Der Zuschnitt legt fest, welche Records unter derselben Verantwortung, demselben Resolver und derselben Dauer der Auflösbarkeit stehen. Ein Namensraum für eine ganze Organisation ist möglich und kann für sehr kleine Organisationen sinnvoll sein. Er bündelt aber Zuständigkeiten, die in grösseren Organisationen in der Praxis verteilt sind.</p>
    <h3 class="heading settled" data-level="5.2" id="scope-irreversible"><span class="secno">5.2. </span><span class="content">Der Zuschnitt lässt sich kaum korrigieren</span><a class="self-link" href="#scope-irreversible"></a></h3>
-   <p>Die Identität eines Records besteht aus Namensraum und <code>recordId</code>. Sie ist permanent, und eine <code>recordId</code> wird nie wiederverwendet (<a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a>, §4.1, §4.2 und §4.5). Ein bestehender Record kann daher nicht in einen anderen Namensraum verschoben werden, ohne dass seine DID wechselt.</p>
+   <p>Die Identität eines Records besteht aus Namensraum und <code>recordId</code>. Sie ist permanent, und eine <code>recordId</code> wird nie wiederverwendet (<a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a>, §4.1, §4.2 und §4.6). Ein bestehender Record kann daher nicht in einen anderen Namensraum verschoben werden, ohne dass seine DID wechselt.</p>
    <p>Ein Fehlzuschnitt lässt sich deshalb nur für künftige Records ändern. Die bestehenden Records bleiben im alten Namensraum, der weiterhin aufgelöst werden muss. Der Zuschnitt sollte daher am Anfang gewählt werden und über Jahrzehnte tragen.</p>
    <h3 class="heading settled" data-level="5.3" id="scope-criteria"><span class="secno">5.3. </span><span class="content">Kriterien</span><a class="self-link" href="#scope-criteria"></a></h3>
    <p>Ein Zuschnitt ist geeignet, wenn er über lange Zeit stabil bleibt und die folgenden Fragen für alle Records im Namensraum gleich beantwortet werden:</p>
@@ -1112,7 +1113,7 @@ dfn > a.self-link::before      { content: "#"; }
    </ul>
    <p>Wenn absehbar ist, dass ein Namensraum später extern aufgelöst werden soll, ist ein global auflösbarer Namensraum von Anfang an die sichere Wahl.</p>
    <h3 class="heading settled" data-level="5.7" id="scope-register"><span class="secno">5.7. </span><span class="content">Zuordnung festhalten</span><a class="self-link" href="#scope-register"></a></h3>
-   <p>Weil ein global auflösbarer Namensraum opak ist (<a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a>, §4.3), ergibt sich aus der DID nicht, wofür der Namensraum steht. Die Zuordnung sollte in einem Register der Organisation geführt werden. Empfohlene Angaben:</p>
+   <p>Weil ein global auflösbarer Namensraum opak ist (<a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a>, §4.4), ergibt sich aus der DID nicht, wofür der Namensraum steht. Die Zuordnung sollte in einem Register der Organisation geführt werden. Empfohlene Angaben:</p>
    <ul>
     <li data-md>
      <p>Namensraum und Art (global oder lokal)</p>
@@ -1135,7 +1136,7 @@ dfn > a.self-link::before      { content: "#"; }
    <h3 class="heading settled" data-level="6.2" id="gnr-prerequisites"><span class="secno">6.2. </span><span class="content">Voraussetzungen</span><a class="self-link" href="#gnr-prerequisites"></a></h3>
    <ul>
     <li data-md>
-     <p>Der Namensraum ist eine UUID Version 4 in kanonischer Schreibweise (<a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a>, §4.3).</p>
+     <p>Der Namensraum ist eine UUID Version 4 in kanonischer Schreibweise (<a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a>, §4.4).</p>
     <li data-md>
      <p>Das GNR nimmt ausschliesslich global auflösbare Namensräume an. Die Registrierung eines lokalen Namensraums wird abgelehnt (<a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a>, §16.2.7).</p>
     <li data-md>
@@ -1206,11 +1207,11 @@ dfn > a.self-link::before      { content: "#"; }
    <p>Die RecordWeb Trust Association betreibt den DID-Provider für den RecordWeb-Namensraum, und ihre Mitglieder betreiben das GNR (<a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a>, §16.4). Das GNR bietet daher keine unabhängige Kontrolle der DID-Dokument-Historie dieses Namensraums. Prüfende Stellen sollten früher verifizierte DID-Dokument-Versionen aufbewahren, wenn sie sich dagegen absichern wollen.</p>
    <h3 class="heading settled" data-level="6.8" id="gnr-documentation"><span class="secno">6.8. </span><span class="content">Dokumentation der Registrierung</span><a class="self-link" href="#gnr-documentation"></a></h3>
    <p>Empfohlen wird, für jede Registrierung eine Akte zu führen: Beschluss des Eigentümers, Datum, Registrant, eingetragener Endpunkt, zuständige Person und Ansprechpartner des Betreibers.</p>
-   <div class="issue" id="issue-46f8a677">
-    <a class="self-link" href="#issue-46f8a677"></a>
+   <div class="issue" id="issue-b9eac4cb">
+    <a class="self-link" href="#issue-b9eac4cb"></a>
 
 
-    <p>Offener Punkt: <a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a> 0.0.17 beschreibt nicht, wie ein Namensraum von einem Registranten auf einen anderen übergeht. Das ist beim Eigentümerwechsel relevant (siehe <a href="#transitions">§ 8 Übergänge</a>).</p>
+    <p>Offener Punkt: <a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a> 0.1.0 beschreibt nicht, wie ein Namensraum von einem Registranten auf einen anderen übergeht. Das ist beim Eigentümerwechsel relevant (siehe <a href="#transitions">§ 8 Übergänge</a>).</p>
    </div>
    <h2 class="heading settled" data-level="7" id="duration"><span class="secno">7. </span><span class="content">Dauer der Verantwortung</span><a class="self-link" href="#duration"></a></h2>
    <h3 class="heading settled" data-level="7.1" id="duration-principle"><span class="secno">7.1. </span><span class="content">Grundsatz</span><a class="self-link" href="#duration-principle"></a></h3>
@@ -1271,7 +1272,7 @@ dfn > a.self-link::before      { content: "#"; }
       <td>Es wird nicht gelöscht. Die gesetzliche Aufbewahrungspflicht gilt fort.
 
    </table>
-   <p>Auch nach Löschungen braucht ein Namensraum also einen DID-Provider, der Anfragen korrekt beantwortet (<a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a>, §3.6 und §4.2). Die Pflicht endet nicht mit der Löschung, sondern mit einer bewussten Entscheidung.</p>
+   <p>Auch nach Löschungen braucht ein Namensraum also einen DID-Provider, der Anfragen korrekt beantwortet (<a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a>, §3.7 und §4.2). Die Pflicht endet nicht mit der Löschung, sondern mit einer bewussten Entscheidung.</p>
    <h3 class="heading settled" data-level="7.5" id="duration-handover"><span class="secno">7.5. </span><span class="content">Ende der Verantwortung</span><a class="self-link" href="#duration-handover"></a></h3>
    <p>Die Verantwortung für einen Namensraum endet in der Regel durch Übergabe an einen Nachfolger und nicht durch Zeitablauf. Als Nachfolger kommen eine Nachfolgeorganisation oder ein Archiv in Frage. Die Übergabe wird vereinbart und dokumentiert, bevor sie wirksam wird (siehe <a href="#transitions">§ 8 Übergänge</a>).</p>
    <p>Wird kein Nachfolger bestimmt, entscheidet der Eigentümer bewusst über die Stilllegung. Dabei sind die Folgen zu klären und zu dokumentieren: Die globale Auflösbarkeit endet, und Verweise anderer Namensräume sowie zwischengespeicherte Versionen verlieren ihre Auflösung (<a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a>, §16.3). Eine Stilllegung durch Versäumnis ist nicht vorgesehen und gilt als Störung (siehe <a href="#disruptions">§ 9 Störungen und Ausfall</a>).</p>
@@ -1338,7 +1339,7 @@ dfn > a.self-link::before      { content: "#"; }
      <tr>
       <td>DID-Dokument-Historie, alle Versionen unverändert
       <td>Der DID-Provider muss jede Version aufbewahren. Prüfende rechnen die Hashkette nach.
-      <td>§3.2, §3.4, §3.6
+      <td>§3.3, §3.5, §3.7
     
      <tr>
       <td>Records mit allen Versionen und Repräsentationen
@@ -1358,19 +1359,19 @@ dfn > a.self-link::before      { content: "#"; }
      <tr>
       <td>Verfügungsgewalt über die Schlüssel für DID-Dokumente
       <td>Neue DID-Dokument-Versionen müssen mit einer zulässigen Verifikationsmethode signiert werden können.
-      <td>§3.4, §7.7
+      <td>§3.5, §7.7
     
      <tr>
       <td>Zugriffsrichtlinien
       <td>Antworten wie 403 und 404 müssen gleich bleiben.
-      <td>§3.6, §18
+      <td>§3.7, §18
     
      <tr>
       <td>Register-Einträge und Verträge
       <td>Zuständigkeiten, Fristen und Finanzierung müssen nachvollziehbar bleiben.
       <td>—​
    </table>
-   <p>Die Verifikationsmethode für neue DID-Dokument-Versionen muss in der aktuellen DID-Dokument-Version des Controllers stehen (<a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a>, §3.4). Wo ein Controller angegeben ist, empfiehlt dieser Guide, dass er zum Eigentümer gehört und nicht zum Betreiber. So behält der Eigentümer bei einem Betreiberwechsel die Kontrolle über die Historie.</p>
+   <p>Die Verifikationsmethode für neue DID-Dokument-Versionen muss in der aktuellen DID-Dokument-Version des Controllers stehen (<a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a>, §3.5). Wo ein Controller angegeben ist, empfiehlt dieser Guide, dass er zum Eigentümer gehört und nicht zum Betreiber. So behält der Eigentümer bei einem Betreiberwechsel die Kontrolle über die Historie.</p>
    <h3 class="heading settled" data-level="8.3" id="transitions-system"><span class="secno">8.3. </span><span class="content">Systemwechsel und Anbieterwechsel</span><a class="self-link" href="#transitions-system"></a></h3>
    <p>Der Ablauf bei einem Wechsel von System, Betreiber oder Anbieter ist im Kern immer derselbe:</p>
    <ol>
@@ -1379,11 +1380,11 @@ dfn > a.self-link::before      { content: "#"; }
     <li data-md>
      <p><strong>Zielsystem bereitstellen:</strong> DID-Provider und Verwahrer laufen parallel zum bestehenden System.</p>
     <li data-md>
-     <p><strong>Historie übernehmen und prüfen:</strong> Die DID-Dokument-Historie wird vollständig übernommen. Dann werden die Hashkette (<code>previousVersionHash</code>) und die <code>versionHash</code>-Werte nachgerechnet (<a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a>, §3.3 und §3.4).</p>
+     <p><strong>Historie übernehmen und prüfen:</strong> Die DID-Dokument-Historie wird vollständig übernommen. Dann werden die Hashkette (<code>previousVersionHash</code>) und die <code>versionHash</code>-Werte nachgerechnet (<a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a>, §3.4 und §3.5).</p>
     <li data-md>
      <p><strong>Records übernehmen und validieren:</strong> Records werden übernommen. Für Stichproben oder vollständig werden <code>recordHash</code>, <code>versionHash</code> und <code>contentHash</code> neu berechnet.</p>
     <li data-md>
-     <p><strong>Umschalten:</strong> Ändert sich der Speicherort der Records, entsteht eine neue DID-Dokument-Version mit neuem <code>recordEndpoint</code> (<a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a>, §3.2). Ändert sich der DID-Provider, wird der Endpunkt im GNR aktualisiert (siehe <a href="#gnr-changes">§ 6.5 Änderungen am Eintrag</a>).</p>
+     <p><strong>Umschalten:</strong> Ändert sich der Speicherort der Records, entsteht eine neue DID-Dokument-Version mit neuem <code>recordEndpoint</code> (<a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a>, §3.3). Ändert sich der DID-Provider, wird der Endpunkt im GNR aktualisiert (siehe <a href="#gnr-changes">§ 6.5 Änderungen am Eintrag</a>).</p>
     <li data-md>
      <p><strong>Altsystem erst nach erfolgreicher Prüfung ausser Betrieb nehmen:</strong> Bis dahin laufen beide Systeme parallel.</p>
     <li data-md>
@@ -1434,7 +1435,7 @@ dfn > a.self-link::before      { content: "#"; }
     <li data-md>
      <p><strong>Vereinbarung:</strong> Wer wird Eigentümer, ab wann, mit welchen Rechten und Pflichten (siehe <a href="#liability">§ 3.7 Haftung</a>)?</p>
     <li data-md>
-     <p><strong>Registrant im GNR:</strong> Der Registrant wird aus der authentifizierten Netzwerkidentität abgeleitet (<a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a>, §16.2.7). Wie die Eigentümerschaft im GNR übergeht, ist in RWP 0.0.17 nicht beschrieben.</p>
+     <p><strong>Registrant im GNR:</strong> Der Registrant wird aus der authentifizierten Netzwerkidentität abgeleitet (<a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a>, §16.2.7). Wie die Eigentümerschaft im GNR übergeht, ist in RWP 0.1.0 nicht beschrieben.</p>
     <li data-md>
      <p><strong>Records:</strong> Das Feld <code>metadata.governance.owner</code> wird auf den neuen Eigentümer angepasst. RWP sieht das ausdrücklich vor, etwa bei einer Übertragung der Verantwortung (<a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a>, §5.2). Metadaten werden an Ort und Stelle geändert, die Änderung ist durch den <code>recordHash</code> erkennbar.</p>
     <li data-md>
@@ -1532,9 +1533,10 @@ dfn > a.self-link::before      { content: "#"; }
    <p>Prüfende Stellen können sich gegen Ausfälle absichern, indem sie früher verifizierte DID-Dokument-Versionen aufbewahren (<a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a>, §16.4).</p>
    <h3 class="heading settled" data-level="9.6" id="disruptions-dissolution"><span class="secno">9.6. </span><span class="content">Auflösung der Organisation</span><a class="self-link" href="#disruptions-dissolution"></a></h3>
    <p>Wird die Organisation des Eigentümers aufgelöst oder zusammengelegt, muss vor dem Stichtag feststehen, wer die Rolle des Eigentümers übernimmt. Das kann die Rechtsnachfolgerin oder ein Archiv sein (siehe <a href="#transitions-owner">§ 8.5 Eigentümerwechsel</a> und <a href="#transitions-archive">§ 8.4 Überführung ins Archiv</a>). (Beispiel Bund: Bei der Aufhebung oder Zusammenlegung von Verwaltungseinheiten werden die Aufgaben einer Nachfolgeeinheit zugewiesen. Der Namensraum folgt der Aufgabe, wenn der Zuschnitt dazu passt.)</p>
-   <p>Wo kein Nachfolger vorgesehen ist, entscheidet die Organisation vor der Auflösung bewusst über die Stilllegung und dokumentiert die Folgen (siehe <a href="#duration-handover">§ 7.5 Ende der Verantwortung</a>). Eine Auflösung ohne Regelung ist die schwerste Störung, weil niemand mehr für die Auflösbarkeit einsteht.</p>
+   <p>Gibt es keine Nachfolgeorganisation, sollte eine Auffangstelle die Rolle des Eigentümers übernehmen, zum Beispiel das zuständige Archiv oder die übergeordnete Verwaltungsebene. Sie wird vor der Auflösung bestimmt, samt Finanzierung.</p>
+   <p>Wo auch keine Auffangstelle besteht, entscheidet die Organisation vor der Auflösung bewusst über die Stilllegung und dokumentiert die Folgen (siehe <a href="#duration-handover">§ 7.5 Ende der Verantwortung</a>). Eine Auflösung ohne Regelung ist die schwerste Störung, weil niemand mehr für die Auflösbarkeit einsteht.</p>
    <h3 class="heading settled" data-level="9.7" id="disruptions-keys"><span class="secno">9.7. </span><span class="content">Kompromittierter oder verlorener Schlüssel</span><a class="self-link" href="#disruptions-keys"></a></h3>
-   <p>Neue DID-Dokument-Versionen werden mit einer Verifikationsmethode signiert, die im aktuellen DID-Dokument des Controllers steht (<a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a>, §3.4). Wird ein Schlüssel kompromittiert, entsteht eine neue DID-Dokument-Version ohne diesen Schlüssel. Ein Schlüssel, der nicht mehr im aktuellen DID-Dokument steht, darf für neue Signaturen nicht mehr verwendet werden (<a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a>, §7.7).</p>
+   <p>Neue DID-Dokument-Versionen werden mit einer Verifikationsmethode signiert, die im aktuellen DID-Dokument des Controllers steht (<a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a>, §3.5). Wird ein Schlüssel kompromittiert, entsteht eine neue DID-Dokument-Version ohne diesen Schlüssel. Ein Schlüssel, der nicht mehr im aktuellen DID-Dokument steht, darf für neue Signaturen nicht mehr verwendet werden (<a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a>, §7.7).</p>
    <p>Zu klären ist vorab:</p>
    <ul>
     <li data-md>
@@ -1578,7 +1580,7 @@ dfn > a.self-link::before      { content: "#"; }
    <p>Dieses Kapitel fasst die Fragen zusammen, die vor einer Ausschreibung beantwortet sein sollten. Es ist eine Checkliste und kein Anforderungskatalog. Die Antworten fliessen in die Ausschreibungsunterlagen und den Vertrag ein. Die Fragen sind in drei Gruppen geordnet: Klärungen der beschaffenden Stelle, Fragen an den Lieferanten und vertragliche Regelungen.</p>
    <h3 class="heading settled" data-level="10.2" id="procurement-profile"><span class="secno">10.2. </span><span class="content">Auswirkung auf die Wahl des Profils</span><a class="self-link" href="#procurement-profile"></a></h3>
    <p><a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a> unterscheidet Profile und Rollen. Eine beschaffende Stelle sollte die Konformität nach ihrer eigenen Vertrauensrichtlinie bewerten, einschliesslich der Identität der bestätigenden Stelle, der Bewertungsmethode, der Nachweise und der Version der Implementierung und von RWP. Selbstbestätigung, unabhängige Bewertung und Zertifizierung sind nicht gleichwertig (<a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a>, §15.6).</p>
-   <p>In Diskussion sind Profile, die die Vergabe von Identifiern von der Auflösbarkeit trennen (rwp#59). Das Identifier-Profil hat keine Abhängigkeit von der Zuständigkeit für den Namensraum und ist deshalb ein risikoarmer erster Schritt. Das Profil zur Auflösbarkeit setzt voraus, dass die Fragen dieses Kapitels geklärt sind, bevor es als Anforderung in einer Beschaffung verwendet wird.</p>
+   <p>Zwei Profile trennen die Vergabe von Identifiern von der Auflösbarkeit (<a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a>, §15.3.1 und §15.3.2). Das Identifier-Profil hat keine Abhängigkeit von der Zuständigkeit für den Namensraum und ist deshalb ein risikoarmer erster Schritt. Das Profil zur Auflösbarkeit setzt voraus, dass die Fragen dieses Kapitels geklärt sind, bevor es als Anforderung in einer Beschaffung verwendet wird.</p>
    <h3 class="heading settled" data-level="10.3" id="procurement-owner"><span class="secno">10.3. </span><span class="content">A. Klärungen der beschaffenden Stelle</span><a class="self-link" href="#procurement-owner"></a></h3>
    <p>Diese Fragen beantwortet die beschaffende Stelle als künftiger Eigentümer selbst, bevor sie mit Lieferanten spricht.</p>
    <table class="data">
@@ -1726,7 +1728,7 @@ dfn > a.self-link::before      { content: "#"; }
    <h3 class="heading settled" data-level="10.6" id="procurement-use"><span class="secno">10.6. </span><span class="content">Verwendung der Checkliste</span><a class="self-link" href="#procurement-use"></a></h3>
    <p>Eine Beschaffung ist reif für die Ausschreibung, wenn die Fragen der Gruppe A beantwortet sind und die Gruppe B als Anforderungen und Eignungs- oder Zuschlagskriterien formuliert ist. Die Gruppe C bildet die Grundlage für den Vertragsentwurf. Wo eine Frage offen bleibt, sollte sie als Risiko benannt werden und nicht übergangen.</p>
    <h2 class="heading no-num settled" id="annex-rwp"><span class="content">Anhang A: Zuordnung zu RWP und RWT</span><a class="self-link" href="#annex-rwp"></a></h2>
-   <p>Dieser Anhang ist informativ. Er zeigt, auf welche Teile von <a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a> und <a data-link-type="biblio" href="#biblio-rwt" title="RecordWeb Terminology (RWT)">[RWT]</a> sich die Kapitel dieses Guides stützen, und macht sichtbar, welche Aussagen eigene Empfehlungen des Guides sind. Die Angaben beziehen sich auf RWP 0.0.17 und RWT 0.0.1.</p>
+   <p>Dieser Anhang ist informativ. Er zeigt, auf welche Teile von <a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a> und <a data-link-type="biblio" href="#biblio-rwt" title="RecordWeb Terminology (RWT)">[RWT]</a> sich die Kapitel dieses Guides stützen, und macht sichtbar, welche Aussagen eigene Empfehlungen des Guides sind. Die Angaben beziehen sich auf RWP 0.1.0 und RWT 0.0.1.</p>
    <h3 class="heading no-num settled" id="annex-rwp-chapters"><span class="content">A.1 Kapitel und RWP-Abschnitte</span><a class="self-link" href="#annex-rwp-chapters"></a></h3>
    <table class="data">
     <thead>
@@ -1738,47 +1740,47 @@ dfn > a.self-link::before      { content: "#"; }
     <tbody>
      <tr>
       <td><a href="#purpose">§ 1 Zweck und Abgrenzung</a> Zweck und Abgrenzung
-      <td>§1.5, §3.6, §14, §16.4, §18
+      <td>§1.5, §3.7, §14, §16.4, §18
       <td>Rollen, Auflösbarkeit, Abgrenzung zu Löschung, Vertrauen und Zugriffssteuerung
     
      <tr>
       <td><a href="#principles">§ 2 Grundsätze</a> Grundsätze
-      <td>§3.2, §4.1, §4.3, §5.2, §16.2.4, §16.4
+      <td>§3.3, §4.1, §4.4, §5.2, §16.2.4, §16.4
       <td>Stabilität des Identifiers, Opazität des Namensraums, Auflösung ohne Vertrauensaussage
     
      <tr>
       <td><a href="#terms">§ 3 Begriffe und Rollen</a> Begriffe und Rollen
-      <td>§1.5, §4.3, §4.4, §5.2, §7.7, §16.2.7, §16.2.9
+      <td>§1.5, §4.4, §4.5, §5.2, §7.7, §16.2.7, §16.2.9
       <td>Rollen, global und lokal, Registrant, Record-Eigentümer, Abgrenzung zu Signaturen
     
      <tr>
       <td><a href="#tasks">§ 4 Aufgaben und Anforderungen</a> Aufgaben und Anforderungen
-      <td>§3.5, §3.6, §7.5.3, §15.4, §16.2, §16.2.3, §16.2.5, §16.3
+      <td>§3.6, §3.7, §7.5.3, §15.4, §16.2, §16.2.3, §16.2.5, §16.3
       <td>Anforderungen an DID-Provider, Namensraum-Provider und Namensraum-Resolver, Zuordnung zu Rollen und Profilen
     
      <tr>
       <td><a href="#scope-namespace">§ 5 Zuschnitt eines Namensraums</a> Zuschnitt
-      <td>§4.1, §4.2, §4.3, §4.4, §4.5, §5.2
+      <td>§4.1, §4.2, §4.4, §4.5, §4.6, §5.2
       <td>Permanenz der Identität, keine Wiederverwendung der recordId, opaker Namensraum, Metadaten statt Identifier
     
      <tr>
       <td><a href="#gnr">§ 6 Registrierung und Verwendung des GNR</a> Registrierung und Verwendung des GNR
-      <td>§4.3, §16.2.2, §16.2.4, §16.2.7, §16.2.8, §16.2.9, §16.4
+      <td>§4.4, §16.2.2, §16.2.4, §16.2.7, §16.2.8, §16.2.9, §16.4
       <td>Voraussetzungen, Routingeintrag, Registrierungshistorie, Governance, RecordWeb-Namensraum
     
      <tr>
       <td><a href="#duration">§ 7 Dauer der Verantwortung</a> Dauer der Verantwortung
-      <td>§3.6, §4.2, §5.2, §14.4, §16.3
+      <td>§3.7, §4.2, §5.2, §14.4, §16.3
       <td>Aufbewahrungsregel, Löschregime, Auflösbarkeit nach Löschung, Verweise aus anderen Namensräumen
     
      <tr>
       <td><a href="#transitions">§ 8 Übergänge</a> Übergänge
-      <td>§3.2, §3.3, §3.4, §4.1, §5.2, §6.2, §6.4, §6.6, §8.2, §13.5, §14, §16.2.7, §16.3
+      <td>§3.3, §3.4, §3.5, §4.1, §5.2, §6.2, §6.4, §6.6, §8.2, §13.5, §14, §16.2.7, §16.3
       <td>DID-Dokument-Historie, neue Versionen bei Endpunktwechsel, Schemas, Löschnachweise, MigrationRecord, Eigentümerwechsel
     
      <tr>
       <td><a href="#disruptions">§ 9 Störungen und Ausfall</a> Störungen und Ausfall
-      <td>§3.4, §7.5.2, §7.5.3, §7.7, §11, §16.2.8, §16.2.9, §16.4
+      <td>§3.5, §7.5.2, §7.5.3, §7.7, §11, §16.2.8, §16.2.9, §16.4
       <td>Schlüsselverwaltung, StatusAssertion, Validierungscodes, Governance bei Störungen
     
      <tr>
@@ -1793,7 +1795,7 @@ dfn > a.self-link::before      { content: "#"; }
      <tr>
       <th>Begriff im Guide
       <th>Quelle
-      <th>Entsprechung oder Anmerkung zu RWP 0.0.17
+      <th>Entsprechung oder Anmerkung zu RWP 0.1.0
   
     <tbody>
      <tr>
@@ -1824,17 +1826,17 @@ dfn > a.self-link::before      { content: "#"; }
      <tr>
       <td><a data-link-type="dfn" href="https://recordweb.github.io/rwt/#did-provider" id="ref-for-did-provider④">DID-Provider</a>
       <td><a data-link-type="biblio" href="#biblio-rwt" title="RecordWeb Terminology (RWT)">[RWT]</a>
-      <td>In RWP heisst die Rolle noch «resolver» (§1.5, §3.6). Eine Anpassung ist in einem Issue erfasst.
+      <td>In RWP heisst die Rolle noch «resolver» (§1.5, §3.7). Eine Anpassung ist in einem Issue erfasst.
     
      <tr>
       <td><a data-link-type="dfn" href="https://recordweb.github.io/rwt/#did-resolver" id="ref-for-did-resolver②">DID-Resolver</a>
       <td><a data-link-type="biblio" href="#biblio-rwt" title="RecordWeb Terminology (RWT)">[RWT]</a>
-      <td>Komponente, §3.6
+      <td>Komponente, §3.7
     
      <tr>
       <td><a data-link-type="dfn" href="https://recordweb.github.io/rwt/#did-resolution" id="ref-for-did-resolution①">DID-Auflösung</a>
       <td><a data-link-type="biblio" href="#biblio-rwt" title="RecordWeb Terminology (RWT)">[RWT]</a>
-      <td>§3.6
+      <td>§3.7
     
      <tr>
       <td><a data-link-type="dfn" href="https://recordweb.github.io/rwt/#namespace-provider" id="ref-for-namespace-provider④">Namensraum-Provider</a>
@@ -1988,7 +1990,7 @@ dfn > a.self-link::before      { content: "#"; }
      <tr>
       <td>B13
       <td><a href="#procurement-profile">§ 10.2 Auswirkung auf die Wahl des Profils</a>
-      <td>Soll im Profiltext zur Auflösbarkeit (rwp#59) stehen, dass die Fragen zu Eigentümer, Betrieb und Übergabe vor der Verwendung in einer Beschaffung zu klären sind?
+      <td>Soll im Profiltext zur Auflösbarkeit (§15.3.2) stehen, dass die Fragen zu Eigentümer, Betrieb und Übergabe vor der Verwendung in einer Beschaffung zu klären sind?
       <td>RWP
     
      <tr>
@@ -2080,10 +2082,10 @@ dfn > a.self-link::before      { content: "#"; }
  <a class="issue-return" href="#issue-266fd985" title="Jump to section">↵</a>
    </div>
    <div class="issue">
-    <p>Offener Punkt: <a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a> 0.0.17 beschreibt nicht, wie ein Namensraum von einem Registranten auf einen anderen übergeht. Das ist beim Eigentümerwechsel relevant (siehe <a href="#transitions">§ 8 Übergänge</a>).</p>
+    <p>Offener Punkt: <a data-link-type="biblio" href="#biblio-rwp" title="RecordWeb Protocol (RWP)">[RWP]</a> 0.1.0 beschreibt nicht, wie ein Namensraum von einem Registranten auf einen anderen übergeht. Das ist beim Eigentümerwechsel relevant (siehe <a href="#transitions">§ 8 Übergänge</a>).</p>
     
 
- <a class="issue-return" href="#issue-46f8a677" title="Jump to section">↵</a>
+ <a class="issue-return" href="#issue-b9eac4cb" title="Jump to section">↵</a>
    </div>
    <div class="issue">
     <p>Offener Punkt: Soll der Guide empfehlen, dass die Auflösung nach der Frist bis zur Übergabe an ein Archiv weiterläuft? Und wie wird verhindert, dass ein Namensraum nach einer Übergabe ohne Betreiber bleibt?</p>
