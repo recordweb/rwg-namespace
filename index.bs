@@ -66,6 +66,8 @@ urlPrefix: https://recordweb.github.io/rwt/; spec: RWT; type: dfn
 
 ## Zweck ## {#purpose-intro}
 
+Ein Namensraum ist ein Zuständigkeitsbereich und keine Sammlung von Namen. Der vordere Teil einer DID bestimmt, welche Stelle sie auflöst, der hintere bezeichnet den einzelnen Record. Das ist vergleichbar mit der Domain einer Mailadresse, nur nennt ein global auflösbarer Namensraum keine Organisation.
+
 Ein Record-Identifier soll das System überdauern, in dem der Record entstanden ist. RWP macht diese Identifier technisch auflösbar: Der [=namespace|Namensraum=] ist Teil der DID, und aus ihm ergibt sich, welcher Stelle die Auflösung zufällt ([[RWP]], §4 und §16).
 
 Die technische Auflösbarkeit ist damit gelöst. Nicht gelöst ist, wer dafür zuständig ist, dass ein Namensraum über die Zeit tatsächlich aufgelöst wird. Ein Protokoll kann diese Zuständigkeit nicht herstellen. Dieser Report beschreibt, was Organisationen dafür klären und vorsehen sollten.
@@ -83,7 +85,7 @@ Die Begriffe dieses Reports sind in [[RWT]] definiert, soweit sie in mehr als ei
 * [[RWP]] legt fest, wie ein Namensraum aufgebaut ist, wie er aufgelöst wird und wie das GNR funktioniert. Dieser Report ändert nichts daran.
 * [[RWC]] beschreibt das Konzept. Zur Verantwortung für Namensräume liegt ein Kapitelvorschlag zur Namespace Stewardship in Diskussion. Dieser Report vertieft die Frage und soll dem Kapitelvorschlag nicht widersprechen.
 * [[RWT]] ist die Quelle der gemeinsamen Begriffe.
-* Die in Diskussion befindlichen Profile zur Auflösbarkeit von DIDs (rwp#59) unterscheiden zwischen einem Profil ohne Abhängigkeit von der Zuständigkeit für den Namensraum (Identifier) und einem Profil mit dieser Abhängigkeit (Resolvable). Die Fragen in [[#procurement]] sollten geklärt sein, bevor das zweite Profil als Anforderung in einer Beschaffung verwendet wird.
+* Die Profile zur Auflösbarkeit von DIDs ([[RWP]], §15.3.1 und §15.3.2) unterscheiden zwischen einem Profil ohne Abhängigkeit von der Zuständigkeit für den Namensraum (Identifier) und einem Profil mit dieser Abhängigkeit (Resolvable). Die Fragen in [[#procurement]] sollten geklärt sein, bevor das zweite Profil als Anforderung in einer Beschaffung verwendet wird.
 
 
 ## Abgrenzung ## {#scope}
@@ -113,12 +115,12 @@ Technisch ist ein [=namespace|Namensraum=] der Geltungsbereich, in dem eine [=re
 
 ## Kontinuität kommt von der Organisation, nicht vom Identifier ## {#p-continuity}
 
-Ein Identifier bleibt nicht allein deshalb auflösbar, weil er permanent ist. Dazu braucht es eine Organisation, die für den Namensraum und für die Auflösung der Identifier darin zuständig bleibt. Ein Systemwechsel ändert die Endpunkte, nicht die Identifier ([[RWP]], §3.2 und §4.1).
+Ein Identifier bleibt nicht allein deshalb auflösbar, weil er permanent ist. Dazu braucht es eine Organisation, die für den Namensraum und für die Auflösung der Identifier darin zuständig bleibt. Ein Systemwechsel ändert die Endpunkte, nicht die Identifier ([[RWP]], §3.3 und §4.1).
 
 
 ## Der Namensraum sagt nichts über die Organisation ## {#p-opaque}
 
-Ein global auflösbarer Namensraum ist eine opake UUID und trägt keine Organisations-, Orts- oder Routinginformation ([[RWP]], §4.3). Die Zuordnung zwischen Namensraum, Eigentümer und Aufgabe muss deshalb ausserhalb des Identifiers geführt werden, etwa in den Metadaten ([[RWP]], §5.2) und in der Dokumentation der Organisation.
+Ein global auflösbarer Namensraum ist eine opake UUID und trägt keine Organisations-, Orts- oder Routinginformation ([[RWP]], §4.4). Die Zuordnung zwischen Namensraum, Eigentümer und Aufgabe muss deshalb ausserhalb des Identifiers geführt werden, etwa in den Metadaten ([[RWP]], §5.2) und in der Dokumentation der Organisation.
 
 
 ## Auflösbarkeit ist kein Vertrauensnachweis ## {#p-trust}
@@ -160,7 +162,7 @@ Eine [=role|Rolle=] ist die Verantwortung einer Implementierung. Eine Funktion i
 * Der [=DID provider|DID-Provider=] liefert die DID-Dokumente eines Namensraums und bewahrt jede DID-Dokument-Version auf, solange die DID auflösbar ist.
 * Der [=custodian|Verwahrer=] bewahrt Records und ihre Versionen auf und macht sie abrufbar. Die DID-Dokumente verweisen über `recordEndpoint` auf den Verwahrer. DID-Provider und Verwahrer können daher verschiedene Parteien sein.
 
-Note: [[RWP]] 0.0.17 nennt die Rolle des DID-Providers noch «resolver». Die Anpassung ist in einem Issue erfasst.
+Note: [[RWP]] 0.1.0 nennt die Rolle des DID-Providers noch «resolver». Die Anpassung ist in einem Issue erfasst.
 
 
 ## Organisatorische Rollen (nur dieser Report) ## {#org-roles}
@@ -200,7 +202,7 @@ Die Rollen können in einer Organisation zusammenfallen oder auf mehrere Parteie
 
 ## Global und lokal ## {#global-local}
 
-Ein [=namespace|Namensraum=] ist global auflösbar oder lokal. Die Unterscheidung bestimmt, wer für die Auflösbarkeit sorgen muss ([[RWP]], §4.3 und §4.4).
+Ein [=namespace|Namensraum=] ist global auflösbar oder lokal. Die Unterscheidung bestimmt, wer für die Auflösbarkeit sorgen muss ([[RWP]], §4.4 und §4.5).
 
 <table class="data">
   <thead>
@@ -234,16 +236,16 @@ Dieser Guide stellt keine neuen Anforderungen auf. Er ordnet die Anforderungen v
 
 ## Wer für die Auflösbarkeit einsteht ## {#tasks-responsibility}
 
-[[RWP]] verlangt von einem [=producer|Erzeuger=] oder [=custodian|Verwahrer=], der Records erzeugt oder verwaltet, dass die zugehörigen Record-DIDs gemäss der Spezifikation auflösbar bleiben ([[RWP]], §3.6). Er muss dafür nicht selbst einen [=DID resolver|DID-Resolver=] betreiben. Er darf sich auf den Resolver einer anderen konformen Implementierung stützen, sofern er die Rolle des DID-Providers nicht selbst beansprucht.
+[[RWP]] verlangt von einem [=producer|Erzeuger=] oder [=custodian|Verwahrer=], der Records erzeugt oder verwaltet, dass die zugehörigen Record-DIDs gemäss der Spezifikation auflösbar bleiben ([[RWP]], §3.7). Er muss dafür nicht selbst einen [=DID resolver|DID-Resolver=] betreiben. Er darf sich auf den Resolver einer anderen konformen Implementierung stützen, sofern er die Rolle des DID-Providers nicht selbst beansprucht.
 
 Die Pflicht bleibt damit bei dem, der Records erzeugt oder verwahrt, auch wenn der Betrieb des Resolvers bei einem Dritten liegt. Wer die Auflösbarkeit an einen Dienstleister auslagert, lagert die Ausführung aus, aber nicht die Verantwortung. Diese Trennung ist der Ausgangspunkt für [[#org-roles]] und [[#procurement]].
 
 
 ## DID-Provider ## {#tasks-did-provider}
 
-Eine Implementierung, die die Rolle des [=DID provider|DID-Providers=] beansprucht, erfüllt die folgenden Anforderungen aus [[RWP]], §3.6:
+Eine Implementierung, die die Rolle des [=DID provider|DID-Providers=] beansprucht, erfüllt die folgenden Anforderungen aus [[RWP]], §3.7:
 
-* Sie löst DIDs der Methode `rwp` auf und liefert das zugehörige DID-Dokument als JSON-LD gemäss DID Core.
+* Sie löst DIDs der Methode `rec` auf und liefert das zugehörige DID-Dokument als JSON-LD gemäss DID Core.
 * Sie unterstützt die Auflösungsoptionen `versionHash` und `versionTime`. Beide schliessen sich aus. Ohne Option liefert sie die jeweils neueste Version.
 * Sie antwortet mit HTTP 200 (DID bekannt), 400 (beide Optionen angegeben), 403 (Zugriffsrichtlinie erlaubt es nicht), 404 (DID oder Version unbekannt) und 410 (Record vollständig gelöscht).
 * Sie bewahrt jede DID-Dokument-Version auf, solange die DID auflösbar ist. Eine Payload-Löschung entfernt die Historie nicht und führt nicht zu 410.
@@ -276,11 +278,11 @@ Ein [=namespace resolver|Namensraum-Resolver=] arbeitet auf der Seite des Client
 
 ## Zuordnung zu Rollen und Profilen ## {#tasks-profiles}
 
-[[RWP]] unterscheidet Profile (zum Beispiel für Information Records, Case Records oder Assertion Records) von Rollen. Die Rolle des DID-Providers ist kein Profil. Wer sie beansprucht, erfüllt §3.6 und, soweit anwendbar, §16.2 ([[RWP]], §15.4). Wer ein anderes Profil oder eine andere Rolle beansprucht, kann sich auf den Resolver einer anderen konformen Implementierung stützen.
+[[RWP]] unterscheidet Profile (zum Beispiel für Information Records, Case Records oder Assertion Records) von Rollen. Die Rolle des DID-Providers ist kein Profil. Wer sie beansprucht, erfüllt §3.7 und, soweit anwendbar, §16.2 ([[RWP]], §15.4). Wer ein anderes Profil oder eine andere Rolle beansprucht, kann sich auf den Resolver einer anderen konformen Implementierung stützen. Ausgenommen ist das Profil «RWP DID Resolvable Conformant»: Es setzt voraus, dass die Implementierung die Rolle «resolver» selbst beansprucht ([[RWP]], §15.3.2).
 
 Der Begriff «Conformance-Level» wird in [[RWP]] nicht verwendet. Aussagen zur Auflösbarkeit sollten sich auf die beanspruchten Profile und Rollen beziehen.
 
-Note: In Diskussion sind Profile, die zwischen der Vergabe stabiler Identifier und der Auflösbarkeit unterscheiden (rwp#59). Das zweite Profil setzt voraus, dass jemand für den Namensraum einsteht. Die Fragen in [[#procurement]] sollten deshalb vor einer Beschaffung geklärt sein.
+Note: Zwei Profile unterscheiden zwischen der Vergabe stabiler Identifier und der Auflösbarkeit ([[RWP]], §15.3.1 und §15.3.2). Das zweite Profil setzt voraus, dass jemand für den Namensraum einsteht. Die Fragen in [[#procurement]] sollten deshalb vor einer Beschaffung geklärt sein.
 
 
 ## Betriebliche Empfehlungen ## {#tasks-operations}
@@ -313,7 +315,7 @@ Ein [=namespace|Namensraum=] ist die Einheit, für die ein [=Eigentümer=] die A
 
 ## Der Zuschnitt lässt sich kaum korrigieren ## {#scope-irreversible}
 
-Die Identität eines Records besteht aus Namensraum und `recordId`. Sie ist permanent, und eine `recordId` wird nie wiederverwendet ([[RWP]], §4.1, §4.2 und §4.5). Ein bestehender Record kann daher nicht in einen anderen Namensraum verschoben werden, ohne dass seine DID wechselt.
+Die Identität eines Records besteht aus Namensraum und `recordId`. Sie ist permanent, und eine `recordId` wird nie wiederverwendet ([[RWP]], §4.1, §4.2 und §4.6). Ein bestehender Record kann daher nicht in einen anderen Namensraum verschoben werden, ohne dass seine DID wechselt.
 
 Ein Fehlzuschnitt lässt sich deshalb nur für künftige Records ändern. Die bestehenden Records bleiben im alten Namensraum, der weiterhin aufgelöst werden muss. Der Zuschnitt sollte daher am Anfang gewählt werden und über Jahrzehnte tragen.
 
@@ -369,7 +371,7 @@ Wenn absehbar ist, dass ein Namensraum später extern aufgelöst werden soll, is
 
 ## Zuordnung festhalten ## {#scope-register}
 
-Weil ein global auflösbarer Namensraum opak ist ([[RWP]], §4.3), ergibt sich aus der DID nicht, wofür der Namensraum steht. Die Zuordnung sollte in einem Register der Organisation geführt werden. Empfohlene Angaben:
+Weil ein global auflösbarer Namensraum opak ist ([[RWP]], §4.4), ergibt sich aus der DID nicht, wofür der Namensraum steht. Die Zuordnung sollte in einem Register der Organisation geführt werden. Empfohlene Angaben:
 
 * Namensraum und Art (global oder lokal)
 * Aufgabe oder Zweck, gegebenenfalls Rechtsgrundlage
@@ -393,7 +395,7 @@ Das GNR ordnet einem global auflösbaren Namensraum den Endpunkt des zuständige
 
 ## Voraussetzungen ## {#gnr-prerequisites}
 
-* Der Namensraum ist eine UUID Version 4 in kanonischer Schreibweise ([[RWP]], §4.3).
+* Der Namensraum ist eine UUID Version 4 in kanonischer Schreibweise ([[RWP]], §4.4).
 * Das GNR nimmt ausschliesslich global auflösbare Namensräume an. Die Registrierung eines lokalen Namensraums wird abgelehnt ([[RWP]], §16.2.7).
 * Der Eigentümer hat einen DID-Provider, der den Namensraum bedient und dessen Endpunkt erreichbar ist.
 * Die Organisation erfüllt die Zulassungsbedingungen des Governance-Frameworks des GNR-Netzwerks ([[RWP]], §16.2.9).
@@ -451,7 +453,7 @@ Empfohlen wird, für jede Registrierung eine Akte zu führen: Beschluss des Eige
 
 <div class="issue">
 
-Offener Punkt: [[RWP]] 0.0.17 beschreibt nicht, wie ein Namensraum von einem Registranten auf einen anderen übergeht. Das ist beim Eigentümerwechsel relevant (siehe [[#transitions]]).
+Offener Punkt: [[RWP]] 0.1.0 beschreibt nicht, wie ein Namensraum von einem Registranten auf einen anderen übergeht. Das ist beim Eigentümerwechsel relevant (siehe [[#transitions]]).
 
 </div>
 
@@ -499,7 +501,7 @@ Ein Ablauf der Aufbewahrungsfrist führt nicht automatisch dazu, dass der Namens
     <tr><td>Ausnahme (`exempt`)<td>Es wird nicht gelöscht. Die gesetzliche Aufbewahrungspflicht gilt fort.
 </table>
 
-Auch nach Löschungen braucht ein Namensraum also einen DID-Provider, der Anfragen korrekt beantwortet ([[RWP]], §3.6 und §4.2). Die Pflicht endet nicht mit der Löschung, sondern mit einer bewussten Entscheidung.
+Auch nach Löschungen braucht ein Namensraum also einen DID-Provider, der Anfragen korrekt beantwortet ([[RWP]], §3.7 und §4.2). Die Pflicht endet nicht mit der Löschung, sondern mit einer bewussten Entscheidung.
 
 
 ## Ende der Verantwortung ## {#duration-handover}
@@ -555,16 +557,16 @@ Die Auflösbarkeit bleibt nur erhalten, wenn die folgenden Bestandteile vollstä
   <thead>
     <tr><th>Bestandteil<th>Warum<th>RWP
   <tbody>
-    <tr><td>DID-Dokument-Historie, alle Versionen unverändert<td>Der DID-Provider muss jede Version aufbewahren. Prüfende rechnen die Hashkette nach.<td>§3.2, §3.4, §3.6
+    <tr><td>DID-Dokument-Historie, alle Versionen unverändert<td>Der DID-Provider muss jede Version aufbewahren. Prüfende rechnen die Hashkette nach.<td>§3.3, §3.5, §3.7
     <tr><td>Records mit allen Versionen und Repräsentationen<td>Der Verwahrer muss die Informationen zur Prüfung von Integrität und Versionierung erhalten.<td>§1.5, §6
     <tr><td>Löschnachweise (DeletionRecords) und markierte Repräsentationen<td>Sie belegen, warum Inhalte fehlen. Ohne sie lässt sich eine Löschung nicht von einem Verlust unterscheiden.<td>§6.2, §14
     <tr><td>Schemas, auf die Records verweisen<td>Jede referenzierte Schema-Version muss dauerhaft abrufbar bleiben.<td>§13.5
-    <tr><td>Verfügungsgewalt über die Schlüssel für DID-Dokumente<td>Neue DID-Dokument-Versionen müssen mit einer zulässigen Verifikationsmethode signiert werden können.<td>§3.4, §7.7
-    <tr><td>Zugriffsrichtlinien<td>Antworten wie 403 und 404 müssen gleich bleiben.<td>§3.6, §18
+    <tr><td>Verfügungsgewalt über die Schlüssel für DID-Dokumente<td>Neue DID-Dokument-Versionen müssen mit einer zulässigen Verifikationsmethode signiert werden können.<td>§3.5, §7.7
+    <tr><td>Zugriffsrichtlinien<td>Antworten wie 403 und 404 müssen gleich bleiben.<td>§3.7, §18
     <tr><td>Register-Einträge und Verträge<td>Zuständigkeiten, Fristen und Finanzierung müssen nachvollziehbar bleiben.<td>—
 </table>
 
-Die Verifikationsmethode für neue DID-Dokument-Versionen muss in der aktuellen DID-Dokument-Version des Controllers stehen ([[RWP]], §3.4). Wo ein Controller angegeben ist, empfiehlt dieser Guide, dass er zum Eigentümer gehört und nicht zum Betreiber. So behält der Eigentümer bei einem Betreiberwechsel die Kontrolle über die Historie.
+Die Verifikationsmethode für neue DID-Dokument-Versionen muss in der aktuellen DID-Dokument-Version des Controllers stehen ([[RWP]], §3.5). Wo ein Controller angegeben ist, empfiehlt dieser Guide, dass er zum Eigentümer gehört und nicht zum Betreiber. So behält der Eigentümer bei einem Betreiberwechsel die Kontrolle über die Historie.
 
 
 ## Systemwechsel und Anbieterwechsel ## {#transitions-system}
@@ -573,9 +575,9 @@ Der Ablauf bei einem Wechsel von System, Betreiber oder Anbieter ist im Kern imm
 
 1. **Bestandsaufnahme:** Das Register zeigt, welche Namensräume, Endpunkte, Schlüssel und Verträge betroffen sind.
 2. **Zielsystem bereitstellen:** DID-Provider und Verwahrer laufen parallel zum bestehenden System.
-3. **Historie übernehmen und prüfen:** Die DID-Dokument-Historie wird vollständig übernommen. Dann werden die Hashkette (`previousVersionHash`) und die `versionHash`-Werte nachgerechnet ([[RWP]], §3.3 und §3.4).
+3. **Historie übernehmen und prüfen:** Die DID-Dokument-Historie wird vollständig übernommen. Dann werden die Hashkette (`previousVersionHash`) und die `versionHash`-Werte nachgerechnet ([[RWP]], §3.4 und §3.5).
 4. **Records übernehmen und validieren:** Records werden übernommen. Für Stichproben oder vollständig werden `recordHash`, `versionHash` und `contentHash` neu berechnet.
-5. **Umschalten:** Ändert sich der Speicherort der Records, entsteht eine neue DID-Dokument-Version mit neuem `recordEndpoint` ([[RWP]], §3.2). Ändert sich der DID-Provider, wird der Endpunkt im GNR aktualisiert (siehe [[#gnr-changes]]).
+5. **Umschalten:** Ändert sich der Speicherort der Records, entsteht eine neue DID-Dokument-Version mit neuem `recordEndpoint` ([[RWP]], §3.3). Ändert sich der DID-Provider, wird der Endpunkt im GNR aktualisiert (siehe [[#gnr-changes]]).
 6. **Altsystem erst nach erfolgreicher Prüfung ausser Betrieb nehmen:** Bis dahin laufen beide Systeme parallel.
 7. **Dokumentieren:** Der Übergang wird im Register festgehalten.
 
@@ -609,7 +611,7 @@ Ein Eigentümerwechsel ist bei Reorganisationen, Fusionen und Aufgabenübertragu
 Mit der Aufgabe wechselt auch der Namensraum, wenn der Zuschnitt dazu passt (siehe [[#scope-criteria]]). Zu regeln sind:
 
 * **Vereinbarung:** Wer wird Eigentümer, ab wann, mit welchen Rechten und Pflichten (siehe [[#liability]])?
-* **Registrant im GNR:** Der Registrant wird aus der authentifizierten Netzwerkidentität abgeleitet ([[RWP]], §16.2.7). Wie die Eigentümerschaft im GNR übergeht, ist in RWP 0.0.17 nicht beschrieben.
+* **Registrant im GNR:** Der Registrant wird aus der authentifizierten Netzwerkidentität abgeleitet ([[RWP]], §16.2.7). Wie die Eigentümerschaft im GNR übergeht, ist in RWP 0.1.0 nicht beschrieben.
 * **Records:** Das Feld `metadata.governance.owner` wird auf den neuen Eigentümer angepasst. RWP sieht das ausdrücklich vor, etwa bei einer Übertragung der Verantwortung ([[RWP]], §5.2). Metadaten werden an Ort und Stelle geändert, die Änderung ist durch den `recordHash` erkennbar.
 * **Schlüssel:** Die Kontrolle über die Schlüssel für DID-Dokumente geht an den neuen Eigentümer über.
 
@@ -688,12 +690,14 @@ Prüfende Stellen können sich gegen Ausfälle absichern, indem sie früher veri
 
 Wird die Organisation des Eigentümers aufgelöst oder zusammengelegt, muss vor dem Stichtag feststehen, wer die Rolle des Eigentümers übernimmt. Das kann die Rechtsnachfolgerin oder ein Archiv sein (siehe [[#transitions-owner]] und [[#transitions-archive]]). (Beispiel Bund: Bei der Aufhebung oder Zusammenlegung von Verwaltungseinheiten werden die Aufgaben einer Nachfolgeeinheit zugewiesen. Der Namensraum folgt der Aufgabe, wenn der Zuschnitt dazu passt.)
 
-Wo kein Nachfolger vorgesehen ist, entscheidet die Organisation vor der Auflösung bewusst über die Stilllegung und dokumentiert die Folgen (siehe [[#duration-handover]]). Eine Auflösung ohne Regelung ist die schwerste Störung, weil niemand mehr für die Auflösbarkeit einsteht.
+Gibt es keine Nachfolgeorganisation, sollte eine Auffangstelle die Rolle des Eigentümers übernehmen, zum Beispiel das zuständige Archiv oder die übergeordnete Verwaltungsebene. Sie wird vor der Auflösung bestimmt, samt Finanzierung.
+
+Wo auch keine Auffangstelle besteht, entscheidet die Organisation vor der Auflösung bewusst über die Stilllegung und dokumentiert die Folgen (siehe [[#duration-handover]]). Eine Auflösung ohne Regelung ist die schwerste Störung, weil niemand mehr für die Auflösbarkeit einsteht.
 
 
 ## Kompromittierter oder verlorener Schlüssel ## {#disruptions-keys}
 
-Neue DID-Dokument-Versionen werden mit einer Verifikationsmethode signiert, die im aktuellen DID-Dokument des Controllers steht ([[RWP]], §3.4). Wird ein Schlüssel kompromittiert, entsteht eine neue DID-Dokument-Version ohne diesen Schlüssel. Ein Schlüssel, der nicht mehr im aktuellen DID-Dokument steht, darf für neue Signaturen nicht mehr verwendet werden ([[RWP]], §7.7).
+Neue DID-Dokument-Versionen werden mit einer Verifikationsmethode signiert, die im aktuellen DID-Dokument des Controllers steht ([[RWP]], §3.5). Wird ein Schlüssel kompromittiert, entsteht eine neue DID-Dokument-Version ohne diesen Schlüssel. Ein Schlüssel, der nicht mehr im aktuellen DID-Dokument steht, darf für neue Signaturen nicht mehr verwendet werden ([[RWP]], §7.7).
 
 Zu klären ist vorab:
 
@@ -748,7 +752,7 @@ Dieses Kapitel fasst die Fragen zusammen, die vor einer Ausschreibung beantworte
 
 [[RWP]] unterscheidet Profile und Rollen. Eine beschaffende Stelle sollte die Konformität nach ihrer eigenen Vertrauensrichtlinie bewerten, einschliesslich der Identität der bestätigenden Stelle, der Bewertungsmethode, der Nachweise und der Version der Implementierung und von RWP. Selbstbestätigung, unabhängige Bewertung und Zertifizierung sind nicht gleichwertig ([[RWP]], §15.6).
 
-In Diskussion sind Profile, die die Vergabe von Identifiern von der Auflösbarkeit trennen (rwp#59). Das Identifier-Profil hat keine Abhängigkeit von der Zuständigkeit für den Namensraum und ist deshalb ein risikoarmer erster Schritt. Das Profil zur Auflösbarkeit setzt voraus, dass die Fragen dieses Kapitels geklärt sind, bevor es als Anforderung in einer Beschaffung verwendet wird.
+Zwei Profile trennen die Vergabe von Identifiern von der Auflösbarkeit ([[RWP]], §15.3.1 und §15.3.2). Das Identifier-Profil hat keine Abhängigkeit von der Zuständigkeit für den Namensraum und ist deshalb ein risikoarmer erster Schritt. Das Profil zur Auflösbarkeit setzt voraus, dass die Fragen dieses Kapitels geklärt sind, bevor es als Anforderung in einer Beschaffung verwendet wird.
 
 
 ## A. Klärungen der beschaffenden Stelle ## {#procurement-owner}
@@ -812,7 +816,7 @@ Eine Beschaffung ist reif für die Ausschreibung, wenn die Fragen der Gruppe A b
 
 <h2 class="no-num" id="annex-rwp">Anhang A: Zuordnung zu RWP und RWT</h2>
 
-Dieser Anhang ist informativ. Er zeigt, auf welche Teile von [[RWP]] und [[RWT]] sich die Kapitel dieses Guides stützen, und macht sichtbar, welche Aussagen eigene Empfehlungen des Guides sind. Die Angaben beziehen sich auf RWP 0.0.17 und RWT 0.0.1.
+Dieser Anhang ist informativ. Er zeigt, auf welche Teile von [[RWP]] und [[RWT]] sich die Kapitel dieses Guides stützen, und macht sichtbar, welche Aussagen eigene Empfehlungen des Guides sind. Die Angaben beziehen sich auf RWP 0.1.0 und RWT 0.0.1.
 
 <h3 class="no-num" id="annex-rwp-chapters">A.1 Kapitel und RWP-Abschnitte</h3>
 
@@ -820,15 +824,15 @@ Dieser Anhang ist informativ. Er zeigt, auf welche Teile von [[RWP]] und [[RWT]]
   <thead>
     <tr><th>Kapitel<th>RWP-Abschnitte<th>Verwendet für
   <tbody>
-    <tr><td>[[#purpose]] Zweck und Abgrenzung<td>§1.5, §3.6, §14, §16.4, §18<td>Rollen, Auflösbarkeit, Abgrenzung zu Löschung, Vertrauen und Zugriffssteuerung
-    <tr><td>[[#principles]] Grundsätze<td>§3.2, §4.1, §4.3, §5.2, §16.2.4, §16.4<td>Stabilität des Identifiers, Opazität des Namensraums, Auflösung ohne Vertrauensaussage
-    <tr><td>[[#terms]] Begriffe und Rollen<td>§1.5, §4.3, §4.4, §5.2, §7.7, §16.2.7, §16.2.9<td>Rollen, global und lokal, Registrant, Record-Eigentümer, Abgrenzung zu Signaturen
-    <tr><td>[[#tasks]] Aufgaben und Anforderungen<td>§3.5, §3.6, §7.5.3, §15.4, §16.2, §16.2.3, §16.2.5, §16.3<td>Anforderungen an DID-Provider, Namensraum-Provider und Namensraum-Resolver, Zuordnung zu Rollen und Profilen
-    <tr><td>[[#scope-namespace]] Zuschnitt<td>§4.1, §4.2, §4.3, §4.4, §4.5, §5.2<td>Permanenz der Identität, keine Wiederverwendung der recordId, opaker Namensraum, Metadaten statt Identifier
-    <tr><td>[[#gnr]] Registrierung und Verwendung des GNR<td>§4.3, §16.2.2, §16.2.4, §16.2.7, §16.2.8, §16.2.9, §16.4<td>Voraussetzungen, Routingeintrag, Registrierungshistorie, Governance, RecordWeb-Namensraum
-    <tr><td>[[#duration]] Dauer der Verantwortung<td>§3.6, §4.2, §5.2, §14.4, §16.3<td>Aufbewahrungsregel, Löschregime, Auflösbarkeit nach Löschung, Verweise aus anderen Namensräumen
-    <tr><td>[[#transitions]] Übergänge<td>§3.2, §3.3, §3.4, §4.1, §5.2, §6.2, §6.4, §6.6, §8.2, §13.5, §14, §16.2.7, §16.3<td>DID-Dokument-Historie, neue Versionen bei Endpunktwechsel, Schemas, Löschnachweise, MigrationRecord, Eigentümerwechsel
-    <tr><td>[[#disruptions]] Störungen und Ausfall<td>§3.4, §7.5.2, §7.5.3, §7.7, §11, §16.2.8, §16.2.9, §16.4<td>Schlüsselverwaltung, StatusAssertion, Validierungscodes, Governance bei Störungen
+    <tr><td>[[#purpose]] Zweck und Abgrenzung<td>§1.5, §3.7, §14, §16.4, §18<td>Rollen, Auflösbarkeit, Abgrenzung zu Löschung, Vertrauen und Zugriffssteuerung
+    <tr><td>[[#principles]] Grundsätze<td>§3.3, §4.1, §4.4, §5.2, §16.2.4, §16.4<td>Stabilität des Identifiers, Opazität des Namensraums, Auflösung ohne Vertrauensaussage
+    <tr><td>[[#terms]] Begriffe und Rollen<td>§1.5, §4.4, §4.5, §5.2, §7.7, §16.2.7, §16.2.9<td>Rollen, global und lokal, Registrant, Record-Eigentümer, Abgrenzung zu Signaturen
+    <tr><td>[[#tasks]] Aufgaben und Anforderungen<td>§3.6, §3.7, §7.5.3, §15.4, §16.2, §16.2.3, §16.2.5, §16.3<td>Anforderungen an DID-Provider, Namensraum-Provider und Namensraum-Resolver, Zuordnung zu Rollen und Profilen
+    <tr><td>[[#scope-namespace]] Zuschnitt<td>§4.1, §4.2, §4.4, §4.5, §4.6, §5.2<td>Permanenz der Identität, keine Wiederverwendung der recordId, opaker Namensraum, Metadaten statt Identifier
+    <tr><td>[[#gnr]] Registrierung und Verwendung des GNR<td>§4.4, §16.2.2, §16.2.4, §16.2.7, §16.2.8, §16.2.9, §16.4<td>Voraussetzungen, Routingeintrag, Registrierungshistorie, Governance, RecordWeb-Namensraum
+    <tr><td>[[#duration]] Dauer der Verantwortung<td>§3.7, §4.2, §5.2, §14.4, §16.3<td>Aufbewahrungsregel, Löschregime, Auflösbarkeit nach Löschung, Verweise aus anderen Namensräumen
+    <tr><td>[[#transitions]] Übergänge<td>§3.3, §3.4, §3.5, §4.1, §5.2, §6.2, §6.4, §6.6, §8.2, §13.5, §14, §16.2.7, §16.3<td>DID-Dokument-Historie, neue Versionen bei Endpunktwechsel, Schemas, Löschnachweise, MigrationRecord, Eigentümerwechsel
+    <tr><td>[[#disruptions]] Störungen und Ausfall<td>§3.5, §7.5.2, §7.5.3, §7.7, §11, §16.2.8, §16.2.9, §16.4<td>Schlüsselverwaltung, StatusAssertion, Validierungscodes, Governance bei Störungen
     <tr><td>[[#procurement]] Beschaffung<td>§15.2.4, §15.6<td>Bewertung von Konformitätsaussagen, Unterschied von Selbstbestätigung, Bewertung und Zertifizierung
 </table>
 
@@ -836,16 +840,16 @@ Dieser Anhang ist informativ. Er zeigt, auf welche Teile von [[RWP]] und [[RWT]]
 
 <table class="data">
   <thead>
-    <tr><th>Begriff im Guide<th>Quelle<th>Entsprechung oder Anmerkung zu RWP 0.0.17
+    <tr><th>Begriff im Guide<th>Quelle<th>Entsprechung oder Anmerkung zu RWP 0.1.0
   <tbody>
     <tr><td>[=namespace|Namensraum=]<td>[[RWT]]<td>Komponente `namespace` der DID (§4.2)
     <tr><td>[=recordId=]<td>[[RWT]]<td>Komponente `recordId` der DID (§4.2)
     <tr><td>[=Record=]<td>[[RWT]]<td>§2.1
     <tr><td>[=role|Rolle=]<td>[[RWT]]<td>§1.5
     <tr><td>[=custodian|Verwahrer=]<td>[[RWT]]<td>Rolle «custodian», §1.5
-    <tr><td>[=DID provider|DID-Provider=]<td>[[RWT]]<td>In RWP heisst die Rolle noch «resolver» (§1.5, §3.6). Eine Anpassung ist in einem Issue erfasst.
-    <tr><td>[=DID resolver|DID-Resolver=]<td>[[RWT]]<td>Komponente, §3.6
-    <tr><td>[=DID resolution|DID-Auflösung=]<td>[[RWT]]<td>§3.6
+    <tr><td>[=DID provider|DID-Provider=]<td>[[RWT]]<td>In RWP heisst die Rolle noch «resolver» (§1.5, §3.7). Eine Anpassung ist in einem Issue erfasst.
+    <tr><td>[=DID resolver|DID-Resolver=]<td>[[RWT]]<td>Komponente, §3.7
+    <tr><td>[=DID resolution|DID-Auflösung=]<td>[[RWT]]<td>§3.7
     <tr><td>[=namespace provider|Namensraum-Provider=]<td>[[RWT]]<td>Das GNR (§16.2). RWP nennt die Rolle nicht ausdrücklich.
     <tr><td>[=namespace resolver|Namensraum-Resolver=]<td>[[RWT]]<td>In RWP als «GNR Resolver» (§16.2.3). §16.1 verwendet «namespace resolver» in anderer Bedeutung. Eine Anpassung ist in einem Issue erfasst.
     <tr><td>[=namespace resolution|Namensraum-Auflösung=]<td>[[RWT]]<td>§16.2.5
@@ -894,7 +898,7 @@ Dieser Anhang ist informativ. Er fasst die offenen Punkte der Kapitel zusammen u
     <tr><td>B10<td>[[#transitions-scope]]<td>Soll RWP festhalten, wer Controller eines DID-Dokuments eines Records sein soll und wo die Schlüssel liegen, damit die Empfehlung des Guides eine normative Grundlage hat?<td>RWP
     <tr><td>B11<td>[[#disruptions-keys]]<td>Soll RWP die Verwendung einer StatusAssertion für Verifikationsmethoden bei Kompromittierung ausdrücklich beschreiben?<td>RWP
     <tr><td>B12<td>[[#tasks-operations]]<td>Soll RWP klarstellen, dass mehrere Namensräume auf denselben Resolver-Endpunkt zeigen dürfen?<td>RWP
-    <tr><td>B13<td>[[#procurement-profile]]<td>Soll im Profiltext zur Auflösbarkeit (rwp#59) stehen, dass die Fragen zu Eigentümer, Betrieb und Übergabe vor der Verwendung in einer Beschaffung zu klären sind?<td>RWP
+    <tr><td>B13<td>[[#procurement-profile]]<td>Soll im Profiltext zur Auflösbarkeit (§15.3.2) stehen, dass die Fragen zu Eigentümer, Betrieb und Übergabe vor der Verwendung in einer Beschaffung zu klären sind?<td>RWP
     <tr><td>B14<td>[[#relationship]]<td>Wie wird der Kapitelvorschlag zur Namespace Stewardship im RWC mit diesem Guide abgestimmt, damit die Aussagen sich nicht widersprechen?<td>RWC, Guide
     <tr><td>B15<td>[[#org-roles]]<td>Wann werden Eigentümer, Betreiber und Hersteller als Begriffe in [[RWT]] aufgenommen? Nach der Regel dann, wenn ein weiterer Report sie verwendet.<td>RWT
     <tr><td>B16<td>[[#terms-rwt]]<td>Terminologie: Rolle «resolver» in DID-Provider umbenennen, «namespace resolver» in RWP §16.1 anpassen, Präfix der Ontologie vereinheitlichen. Die Issues sind angelegt.<td>RWP, RWT, RWO
